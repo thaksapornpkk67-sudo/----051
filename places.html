@@ -25,57 +25,369 @@
 </nav>
 
 <main class="container">
-    <h2 class="section-title">สถานที่ท่องเที่ยวแนะนำ</h2>
+    <h2 class="section-title">แหล่งท่องเที่ยว 8 อำเภอ จังหวัดประจวบคีรีขันธ์</h2>
 
-    <div class="cards">
-        <article class="card">
-            <img src="images/lukmuang.jpg" alt="ศาลหลักเมืองประจวบคีรีขันธ์">
-            <div class="card-content">
-                <span class="tag">สถานที่สำคัญ</span>
-                <h3>ศาลหลักเมืองประจวบคีรีขันธ์</h3>
-                <p>ศาลหลักเมืองเป็นสถานที่สำคัญคู่บ้านคู่เมืองของจังหวัด ตั้งอยู่บนถนนสละชีพ ตรงข้ามศาลากลางจังหวัด และอยู่ใกล้เขาช่องกระจก</p>
-                <div class="info-box">
-                    <strong>เวลาเปิดให้เข้าชม</strong>
-                    <p>ทุกวัน เวลา 08.00–19.00 น.</p>
-                </div>
-                <div class="info-box">
-                    <strong>จุดเด่น</strong>
-                    <p>มีสถาปัตยกรรมแบบจตุรมุข และองค์ปรางค์ 9 ชั้น เสาหลักเมืองทำจากไม้ตะเคียน มีชื่อว่า “จตุโชค”</p>
-                </div>
-                <div class="info-box">
-                    <strong>กิจกรรมแนะนำ</strong>
-                    <p>สักการะเสาหลักเมือง ชมสถาปัตยกรรม และถ่ายภาพเป็นที่ระลึก</p>
-                </div>
-            </div>
-        </article>
-
-        <article class="card">
-            <img src="images/Kaow.jpg" alt="เขาช่องกระจก">
-            <div class="card-content">
-                <span class="tag">จุดชมวิว</span>
-                <h3>เขาช่องกระจก</h3>
-                <p>ตั้งอยู่ด้านหลังศาลากลางจังหวัด เป็นภูเขาที่มีช่องทะลุบริเวณด้านเหนือคล้ายกรอบกระจก และเป็นสัญลักษณ์สำคัญของเมืองประจวบคีรีขันธ์</p>
-                <div class="info-box">
-                    <strong>เวลาเปิดให้เข้าชม</strong>
-                    <p>ทุกวัน เวลา 05.00–20.00 น.</p>
-                </div>
-                <div class="info-box">
-                    <strong>จุดเด่น</strong>
-                    <p>มีบันไดคอนกรีตประมาณ 396 ขั้น เมื่อขึ้นไปถึงยอดจะสามารถชมวิวเมืองและอ่าวต่าง ๆ ได้แบบ 360 องศา</p>
-                </div>
-                <div class="info-box">
-                    <strong>กิจกรรมแนะนำ</strong>
-                    <p>เดินขึ้นชมวิวเมือง สักการะพระพุทธบาทจำลอง และชมพระอาทิตย์ขึ้น</p>
-                </div>
-            </div>
-        </article>
+    <div class="intro">
+        <p>ค้นหาสถานที่ท่องเที่ยวหรือเลือกอำเภอที่ต้องการเดินทาง เช่น เลือก <strong>อำเภอหัวหิน</strong> หรือ <strong>อำเภอเมืองประจวบคีรีขันธ์</strong> เพื่อดูรายชื่อสถานที่ในอำเภอนั้น ๆ พร้อมรูปภาพ ข้อมูลเวลาเปิด-ปิด จุดเด่น กิจกรรมแนะนำ และพิกัด Google Maps</p>
     </div>
+
+    <section class="filter-box" aria-label="ค้นหาและกรองแหล่งท่องเที่ยว">
+        <div class="filter-grid">
+            <div class="filter-group">
+                <label for="searchPlace">ค้นหาสถานที่ท่องเที่ยว / กิจกรรม / จุดเด่น</label>
+                <input type="text" id="searchPlace" placeholder="เช่น เขาช่องกระจก, ถ้ำพระยานคร, หาดบ้านกรูด, ชมวิว, น้ำตก..." oninput="filterPlaces()">
+            </div>
+
+            <div class="filter-group">
+                <label for="districtSelect">เลือกอำเภอในจังหวัดประจวบคีรีขันธ์</label>
+                <select id="districtSelect" onchange="onDistrictSelectChange()">
+                    <option value="all">-- ทุกอำเภอในประจวบฯ (8 อำเภอ) --</option>
+                    <option value="อำเภอหัวหิน">อำเภอหัวหิน</option>
+                    <option value="อำเภอปราณบุรี">อำเภอปราณบุรี</option>
+                    <option value="อำเภอสามร้อยยอด">อำเภอสามร้อยยอด</option>
+                    <option value="อำเภอกุยบุรี">อำเภอกุยบุรี</option>
+                    <option value="อำเภอเมืองประจวบคีรีขันธ์">อำเภอเมืองประจวบคีรีขันธ์</option>
+                    <option value="อำเภอทับสะแก">อำเภอทับสะแก</option>
+                    <option value="อำเภอบางสะพาน">อำเภอบางสะพาน</option>
+                    <option value="อำเภอบางสะพานน้อย">อำเภอบางสะพานน้อย</option>
+                </select>
+            </div>
+
+            <button type="button" class="reset-btn" onclick="resetPlaceFilters()">ล้างตัวกรอง</button>
+        </div>
+
+        <div class="district-pills" id="districtPills">
+            <button type="button" class="pill-btn active" data-district="all" onclick="selectDistrictPill('all')">ทั้งหมด</button>
+            <button type="button" class="pill-btn" data-district="อำเภอหัวหิน" onclick="selectDistrictPill('อำเภอหัวหิน')">หัวหิน</button>
+            <button type="button" class="pill-btn" data-district="อำเภอปราณบุรี" onclick="selectDistrictPill('อำเภอปราณบุรี')">ปราณบุรี</button>
+            <button type="button" class="pill-btn" data-district="อำเภอสามร้อยยอด" onclick="selectDistrictPill('อำเภอสามร้อยยอด')">สามร้อยยอด</button>
+            <button type="button" class="pill-btn" data-district="อำเภอกุยบุรี" onclick="selectDistrictPill('อำเภอกุยบุรี')">กุยบุรี</button>
+            <button type="button" class="pill-btn" data-district="อำเภอเมืองประจวบคีรีขันธ์" onclick="selectDistrictPill('อำเภอเมืองประจวบคีรีขันธ์')">เมืองประจวบฯ</button>
+            <button type="button" class="pill-btn" data-district="อำเภอทับสะแก" onclick="selectDistrictPill('อำเภอทับสะแก')">ทับสะแก</button>
+            <button type="button" class="pill-btn" data-district="อำเภอบางสะพาน" onclick="selectDistrictPill('อำเภอทับสะแก')">บางสะพาน</button>
+            <button type="button" class="pill-btn" data-district="อำเภอบางสะพานน้อย" onclick="selectDistrictPill('อำเภอบางสะพานน้อย')">บางสะพานน้อย</button>
+        </div>
+    </section>
+
+    <div class="result-summary">
+        <span id="placeCountText">กำลังแสดงสถานที่ท่องเที่ยวทั้งหมด</span>
+        <span id="activeDistrictLabel">อำเภอที่เลือก: ทุกอำเภอ</span>
+    </div>
+
+    <div class="cards" id="placesContainer"></div>
 </main>
 
 <footer>
     <p>จัดทำโดยทักษพร051</p>
     <p>ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
 </footer>
+
+<script>
+document.querySelector('[data-district="อำเภอบางสะพาน"]').setAttribute("onclick", "selectDistrictPill('อำเภอบางสะพาน')");
+
+const placesData = [
+    {
+        name: "ชายหาดหัวหิน",
+        district: "อำเภอหัวหิน",
+        category: "ชายหาดยอดนิยม",
+        image: "https://images.trvl-media.com/place/6049558/738c8385-31cd-4f50-b06b-a051a8c6b44e.jpg",
+        fallback: "images/aomanow.jpg",
+        description: "ชายหาดตากอากาศชื่อดังระดับตำนานของภาคใต้ตอนบน เม็ดทรายขาวละเอียด บรรยากาศคึกคัก เดินทางสะดวกใจกลางเมืองหัวหิน",
+        hours: "เปิดทุกวัน ตลอด 24 ชั่วโมง",
+        highlight: "หาดทรายขาวริมเมือง วิวกว้าง เหมาะกับการเดินเล่นยามเช้าและขี่ม้าริมหาด",
+        activity: "เดินเล่นชายหาด ถ่ายภาพชมวิวทะเล และพักผ่อนริมชายฝั่ง",
+        mapQuery: "ชายหาดหัวหิน อำเภอหัวหิน ประจวบคีรีขันธ์"
+    },
+    {
+        name: "สวนสนประดิพัทธ์",
+        district: "อำเภอหัวหิน",
+        category: "ชายหาด & ป่าสน",
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Suan_Son_Pradipat_Beach.jpg/1280px-Suan_Son_Pradipat_Beach.jpg?utm_source=th.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+        fallback: "images/pic1.jpg",
+        description: "พื้นที่ชายทะเลที่มีทิวสนทะเลเรียงรายร่มรื่น อยู่ในความดูแลของกองทัพบก บรรยากาศเงียบสงบ เหมาะสำหรับการพักผ่อนแบบครอบครัว",
+        hours: "เปิดทุกวัน เวลา 06.00–20.00 น.",
+        highlight: "แนวต้นสนร่มรื่นติดชายหาด และมีจุดชมวิวโขดหินริมทะเล",
+        activity: "ปิกนิกใต้ร่มสน เดินเล่นริมทะเล และถ่ายภาพบรรยากาศร่มรื่น",
+        mapQuery: "สวนสนประดิพัทธ์ อำเภอหัวหิน ประจวบคีรีขันธ์"
+    },
+    {
+        name: "วนอุทยานปราณบุรี",
+        district: "อำเภอปราณบุรี",
+        category: "ป่าชายเลน & ชายหาด",
+        image: "https://www.thainationalparks.com/img/poi/2021/01/17/397372/pran-buri-forest-park-board-walk-w-900.jpg",
+        fallback: "images/KLM.jpg",
+        description: "แหล่งเรียนรู้ระบบนิเวศป่าชายเลนที่สมบูรณ์และเชื่อมต่อไปยังชายหาดริมทะเลอันเงียบสงบ ลมเย็นสบายตลอดวัน",
+        hours: "เปิดทุกวัน เวลา 06.00–18.00 น.",
+        highlight: "เส้นทางเดินศึกษาธรรมชาติป่าชายเลน และชายหาดปราณบุรีที่เงียบสงบ",
+        activity: "เดินศึกษาธรรมชาติป่าชายเลน พายเรือคายัค และนั่งชมวิวทะเล",
+        mapQuery: "วนอุทยานปราณบุรี อำเภอปราณบุรี ประจวบคีรีขันธ์"
+    },
+    {
+        name: "เขากะโหลกและวนอุทยานท้าวโกษา",
+        district: "อำเภอปราณบุรี",
+        category: "จุดชมวิว & ธรรมชาติ",
+        image: "https://ak-d.tripcdn.com/images/1mi0w224x936jjxocD53C_Q90.jpg?proc=source/trip",
+        fallback: "images/Kaow.jpg",
+        description: "ภูเขาหินปูนติดชายทะเลที่มีรูปร่างลักษณะคล้ายหัวกะโหลกเมื่อมองจากมุมสูง ด้านล่างมีชายหาดและถ้ำหินธรรมชาติให้เดินสำรวจ",
+        hours: "เปิดทุกวัน เวลา 06.00–18.00 น.",
+        highlight: "จุดชมวิวชายฝั่งปราณบุรีและแนวหินริมทะเลที่มีเอกลักษณ์เฉพาะตัว",
+        activity: "เดินขึ้นจุดชมวิว ถ่ายภาพแนวหินริมทะเล และชมพระอาทิตย์ขึ้น",
+        mapQuery: "เขากะโหลก อำเภอปราณบุรี ประจวบคีรีขันธ์"
+    },
+    {
+        name: "ถ้ำพระยานคร",
+        district: "อำเภอสามร้อยยอด",
+        category: "ถ้ำ & โบราณสถาน",
+        image: "https://upload.wikimedia.org/wikipedia/commons/9/96/01-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B9%E0%B8%AB%E0%B8%B2%E0%B8%84%E0%B8%A4%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+        fallback: "images/lukmuang.jpg",
+        description: "ถ้ำขนาดใหญ่ในอุทยานแห่งชาติเขาสามร้อยยอด ภายในมีพระที่นั่งคูหาคฤหาสน์ตั้งอยู่กลางถ้ำ และมีปล่องแสงส่องลงมางดงาม",
+        hours: "เปิดทุกวัน เวลา 08.00–15.00 น.",
+        highlight: "พระที่นั่งคูหาคฤหาสน์ที่รับลำแสงอาทิตย์ส่องผ่านปล่องถ้ำในช่วงสาย",
+        activity: "เดินเท้าหรือนั่งเรือจากหาดบางปู ขึ้นถ้ำ และถ่ายภาพพระที่นั่ง",
+        mapQuery: "ถ้ำพระยานคร อำเภอสามร้อยยอด ประจวบคีรีขันธ์"
+    },
+    {
+        name: "ศูนย์ศึกษาธรรมชาติบึงบัว",
+        district: "อำเภอสามร้อยยอด",
+        category: "พื้นที่ชุ่มน้ำ & ธรรมชาติ",
+        image: "https://www.thainationalparks.com/img/poi/2014/01/22/8036/khao-sam-roi-yot-marsh-wetlands-w-900.jpg",
+        fallback: "images/KLM.jpg",
+        description: "ทุ่งบัวและพื้นที่ชุ่มน้ำขนาดใหญ่ที่มีทิวเขาสามร้อยยอดเป็นฉากหลัง มีสะพานไม้ทอดยาวสำหรับเดินชมธรรมชาติอย่างใกล้ชิด",
+        hours: "เปิดทุกวัน เวลา 06.00–18.00 น.",
+        highlight: "สะพานไม้กลางบึงบัวตัดกับฉากหลังภูเขาหินปูนและแสงยามเย็น",
+        activity: "เดินเล่นบนสะพานไม้ ดูนกน้ำ และถ่ายภาพวิวภูเขาและบึงบัว",
+        mapQuery: "ศูนย์ศึกษาธรรมชาติบึงบัว อำเภอสามร้อยยอด ประจวบคีรีขันธ์"
+    },
+    {
+        name: "อุทยานแห่งชาติกุยบุรี",
+        district: "อำเภอกุยบุรี",
+        category: "ป่าอนุรักษ์ & สัตว์ป่า",
+        image: "http://www.thainationalparks.com/img/poi/snippets/kui-buri-national-park.jpg",
+        fallback: "images/pic1.jpg",
+        description: "ผืนป่าอนุรักษ์สำคัญทางตอนใต้ของภาคกลาง เป็นแหล่งดูช้างป่าและกระทิงป่าที่ขึ้นชื่อของประเทศไทย",
+        hours: "เปิดทุกวัน เวลา 08.00–16.30 น. (ช่วงเวลาส่องสัตว์ตามเจ้าหน้าที่กำหนด)",
+        highlight: "โอกาสพบเห็นช้างป่า กระทิง และสัตว์ป่าในธรรมชาติบนจุดชมวิว",
+        activity: "นั่งรถเปิดประทุนส่องสัตว์ป่า ถ่ายภาพธรรมชาติ และศึกษาป่าไม้",
+        mapQuery: "อุทยานแห่งชาติกุยบุรี อำเภอกุยบุรี ประจวบคีรีขันธ์"
+    },
+    {
+        name: "จุดชมวิวเขาแดง",
+        district: "อำเภอกุยบุรี / สามร้อยยอด",
+        category: "จุดชมวิว",
+        image: "https://www.visitsamroiyot.com/wp-content/uploads/2023/12/Khao_Dang_Viewpoint_05.jpg",
+        fallback: "images/Kaow.jpg",
+        description: "จุดชมวิวริมทะเลที่มองเห็นวิถีประมงพื้นบ้าน เรือประมง และแนวเขาหินปูนริมฝั่งได้อย่างชัดเจน",
+        hours: "เปิดทุกวัน เวลา 06.00–18.00 น.",
+        highlight: "วิวปากแม่น้ำกุยบุรี เรือประมง และแนวเขาริมทะเลในมุมกว้าง",
+        activity: "ชมวิวชายฝั่ง ถ่ายภาพวิถีประมง และชมแสงยามเช้า",
+        mapQuery: "จุดชมวิวเขาแดง กุยบุรี ประจวบคีรีขันธ์"
+    },
+    {
+        name: "ศาลหลักเมืองประจวบคีรีขันธ์",
+        district: "อำเภอเมืองประจวบคีรีขันธ์",
+        category: "สถานที่สำคัญ",
+        image: "https://ak-d.tripcdn.com/images/1mi58224x996g9dfb4EA7.jpg?proc=source/trip",
+        fallback: "images/lukmuang.jpg",
+        description: "ศาลหลักเมืองคู่บ้านคู่เมืองตั้งอยู่บนถนนสละชีพ ตรงข้ามศาลากลางจังหวัด ใกล้เขาช่องกระจก",
+        hours: "เปิดทุกวัน เวลา 08.00–19.00 น.",
+        highlight: "สถาปัตยกรรมจตุรมุข องค์ปรางค์ 9 ชั้น และเสาหลักเมืองไม้ตะเคียนชื่อ “จตุโชค”",
+        activity: "สักการะเสาหลักเมือง ชมสถาปัตยกรรม และถ่ายภาพเป็นที่ระลึก",
+        mapQuery: "ศาลหลักเมืองประจวบคีรีขันธ์"
+    },
+    {
+        name: "เขาช่องกระจก",
+        district: "อำเภอเมืองประจวบคีรีขันธ์",
+        category: "จุดชมวิว",
+        image: "https://images.squarespace-cdn.com/content/v1/5d0fbc9034a45d000110f1ad/1584082276132-Y4K095BC6DOW2Z1AASX7/khao+chong+krajok",
+        fallback: "images/Kaow.jpg",
+        description: "ภูเขาด้านหลังศาลากลางจังหวัดที่มีช่องทะลุคล้ายกรอบกระจก และเป็นสัญลักษณ์สำคัญของเมืองประจวบคีรีขันธ์",
+        hours: "เปิดทุกวัน เวลา 05.00–20.00 น.",
+        highlight: "บันไดคอนกรีตประมาณ 396 ขั้น และวิวเมืองและอ่าวประจวบฯ แบบ 360 องศา",
+        activity: "เดินขึ้นชมวิวเมือง สักการะพระพุทธบาทจำลอง และชมพระอาทิตย์ขึ้น",
+        mapQuery: "เขาช่องกระจก อำเภอเมืองประจวบคีรีขันธ์"
+    },
+    {
+        name: "อ่าวมะนาว (กองบิน 5)",
+        district: "อำเภอเมืองประจวบคีรีขันธ์",
+        category: "ชายหาด & ประวัติศาสตร์",
+        image: "https://ak-d.tripcdn.com/images/1mi6x224x94ygf7dk926B_Q90.jpg?proc=source/trip",
+        fallback: "images/aomanow.jpg",
+        description: "อ่าวสวยน้ำใสภายในพื้นที่กองบิน 5 ทอดยาวโอบล้อมด้วยเขาล้อมหมวก บรรยากาศสะอาดและเงียบสงบ",
+        hours: "เปิดทุกวัน เวลา 06.00–18.00 น.",
+        highlight: "ชายหาดโค้งสวยงาม วิวเขาล้อมหมวก และสถานที่รำลึกประวัติศาสตร์กองบิน 5",
+        activity: "เล่นน้ำทะเล พักผ่อนริมหาด ถ่ายภาพ และเยี่ยมชมแหล่งเรียนรู้ประวัติศาสตร์",
+        mapQuery: "อ่าวมะนาว กองบิน 5 ประจวบคีรีขันธ์"
+    },
+    {
+        name: "สะพานปลาประจวบคีรีขันธ์",
+        district: "อำเภอเมืองประจวบคีรีขันธ์",
+        category: "วิถีชุมชน & ทะเล",
+        image: "https://substackcdn.com/image/fetch/$s_!dJN8!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F659449d6-17f0-42b2-8a60-2b9c46a2d6b7_1500x1000.jpeg",
+        fallback: "images/sapanpla.jpg",
+        description: "สะพานยื่นลงสู่ทะเลอ่าวประจวบคีรีขันธ์ เป็นจุดชมวิวทะเลและสัมผัสวิถีชีวิตชาวประมงท้องถิ่น",
+        hours: "เปิดทุกวัน เวลา 06.00–20.00 น.",
+        highlight: "วิวอ่าวประจวบฯ และเขาล้อมหมวกจากกลางสะพาน พร้อมบรรยากาศลมทะเลเย็นสบาย",
+        activity: "เดินเล่นรับลมทะเล ถ่ายภาพวิวอ่าว และชมเรือประมง",
+        mapQuery: "สะพานปลาประจวบคีรีขันธ์"
+    },
+    {
+        name: "อุทยานแห่งชาติน้ำตกห้วยยาง",
+        district: "อำเภอทับสะแก",
+        category: "น้ำตก & ป่าเขา",
+        image: "https://www.thainationalparks.com/img/poi/2016/09/26/207596/huai-yang-waterfall-fourth-tier-w-900.jpg",
+        fallback: "images/KLM.jpg",
+        description: "น้ำตกขนาดกลางในป่าดิบชื้นที่ร่มรื่น มีหลายชั้นและมีแอ่งน้ำให้พักผ่อนท่ามกลางธรรมชาติ",
+        hours: "เปิดทุกวัน เวลา 08.00–16.30 น.",
+        highlight: "สายน้ำตกไหลผ่านโขดหินท่ามกลางป่าร่มรื่นและอากาศเย็นสบาย",
+        activity: "เดินป่าศึกษาธรรมชาติ เล่นน้ำในจุดที่กำหนด และถ่ายภาพน้ำตก",
+        mapQuery: "อุทยานแห่งชาติน้ำตกห้วยยาง อำเภอทับสะแก ประจวบคีรีขันธ์"
+    },
+    {
+        name: "ป่าสนเหมืองแร่",
+        district: "อำเภอทับสะแก",
+        category: "ธรรมชาติ & ถ่ายภาพ",
+        image: "https://media.istockphoto.com/id/2178772133/photo/a-photograph-of-the-pine-trees-on-spirit-island-reflecting-in-the-water-of-maligne-lake.jpg?s=612x612&w=0&k=20&c=7qLnBn5bxHRQeiogoLnaHNvYl7z1gn1IjKgmSX0osPQ=",
+        fallback: "images/pic1.jpg",
+        description: "พื้นที่ป่าสนและอ่างน้ำบรรยากาศเงียบสงบ ให้ความรู้สึกเหมือนอยู่ต่างประเทศ เหมาะสำหรับสายถ่ายภาพและพักผ่อน",
+        hours: "เปิดทุกวัน เวลา 06.00–18.00 น.",
+        highlight: "แนวต้นสนเรียงตัวสวยงามตัดกับผืนน้ำและแสงแดดยามเช้า-ยามเย็น",
+        activity: "ถ่ายภาพธรรมชาติ นั่งพักผ่อน และเดินเล่นรับอากาศบริสุทธิ์",
+        mapQuery: "ป่าสนเหมืองแร่ อำเภอทับสะแก ประจวบคีรีขันธ์"
+    },
+    {
+        name: "หาดบ้านกรูดและวัดทางสาย",
+        district: "อำเภอบางสะพาน",
+        category: "ชายหาด & วัดบนเขา",
+        image: "https://homeiswhereyourbagis.b-cdn.net/wp-content/uploads/2022/11/Ban-Krut-Wat-Thang-Sai-01-1024x576.jpg",
+        fallback: "images/aomanow.jpg",
+        description: "ชายหาดยาวเงียบสงบของอำเภอบางสะพาน ที่มีพระมหาธาตุเจดีย์ภักดีประกาศบนยอดเขาให้ขึ้นไปสักการะและชมวิวทะเล",
+        hours: "เปิดทุกวัน เวลา 06.00–18.00 น.",
+        highlight: "พระมหาธาตุเจดีย์ภักดีประกาศบนเขาธงชัย และแนวชายหาดบ้านกรูดที่เงียบสงบ",
+        activity: "สักการะพระมหาธาตุเจดีย์ ชมวิวทะเลมุมสูง และเดินเล่นริมหาดบ้านกรูด",
+        mapQuery: "หาดบ้านกรูด อำเภอบางสะพาน ประจวบคีรีขันธ์"
+    },
+    {
+        name: "เกาะทะลุและผาฝั่งแดง",
+        district: "อำเภอบางสะพานน้อย",
+        category: "เกาะ & หน้าผาชายทะเล",
+        image: "https://allpointseast.com/wp-content/uploads/2014/09/IMG_5007.jpg",
+        fallback: "images/sapanpla.jpg",
+        description: "แหล่งท่องเที่ยวทางทะเลและชายฝั่งทางตอนใต้ของจังหวัด โดดเด่นด้วยเกาะทะลุที่มีช่องทะลุกลางเกาะ และแนวหน้าผาสูงริมทะเลที่ผาฝั่งแดง",
+        hours: "เปิดทุกวัน เวลา 08.00–17.00 น. (ขึ้นอยู่กับรอบเรือและสภาพอากาศ)",
+        highlight: "ช่องหินทะลุกลางเกาะทะลุ แนวปะการัง และหน้าผาสีแดงส้มริมทะเลที่ผาฝั่งแดง",
+        activity: "นั่งเรือเที่ยวเกาะ ดำน้ำตื้นดูปะการัง และถ่ายภาพแนวหน้าผาริมทะเล",
+        mapQuery: "เกาะทะลุ บางสะพานน้อย ประจวบคีรีขันธ์"
+    }
+];
+
+let currentDistrict = "all";
+
+function renderPlaces(list) {
+    const container = document.getElementById("placesContainer");
+    const countText = document.getElementById("placeCountText");
+    const districtLabel = document.getElementById("activeDistrictLabel");
+
+    countText.textContent = `พบสถานที่ท่องเที่ยว ${list.length} แห่ง`;
+    districtLabel.textContent = `อำเภอที่เลือก: ${currentDistrict === "all" ? "ทุกอำเภอ (8 อำเภอ)" : currentDistrict}`;
+
+    if (list.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <h3>ไม่พบสถานที่ท่องเที่ยวที่ตรงกับเงื่อนไข</h3>
+                <p>ลองเปลี่ยนคำค้นหา หรือกดปุ่ม “ล้างตัวกรอง” เพื่อดูสถานที่ทั้งหมดอีกครั้ง</p>
+                <button type="button" onclick="resetPlaceFilters()">แสดงสถานที่ทั้งหมด</button>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = list.map(place => {
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.mapQuery)}`;
+        const imgSearchUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(place.mapQuery)}`;
+        return `
+            <article class="card">
+                <img src="${place.image}" alt="${place.name}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${place.fallback}';">
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="tag-district">${place.district}</span>
+                        <span class="tag">${place.category}</span>
+                    </div>
+                    <h3>${place.name}</h3>
+                    <p>${place.description}</p>
+                    <div class="info-box">
+                        <strong>เวลาเปิดให้เข้าชม</strong>
+                        <p>${place.hours}</p>
+                    </div>
+                    <div class="info-box">
+                        <strong>จุดเด่น</strong>
+                        <p>${place.highlight}</p>
+                    </div>
+                    <div class="info-box">
+                        <strong>กิจกรรมแนะนำ</strong>
+                        <p>${place.activity}</p>
+                    </div>
+                    <div class="card-actions">
+                        <a class="map-btn" href="${mapUrl}" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
+                        <a class="btn" href="${imgSearchUrl}" target="_blank" rel="noopener noreferrer">📸 ค้นหารูปเพิ่ม</a>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+function filterPlaces() {
+    const keyword = document.getElementById("searchPlace").value.trim().toLowerCase();
+
+    const filtered = placesData.filter(item => {
+        const matchesDistrict = currentDistrict === "all" || item.district.includes(currentDistrict);
+        const searchableText = [
+            item.name,
+            item.district,
+            item.category,
+            item.description,
+            item.hours,
+            item.highlight,
+            item.activity
+        ].join(" ").toLowerCase();
+
+        const matchesKeyword = !keyword || searchableText.includes(keyword);
+        return matchesDistrict && matchesKeyword;
+    });
+
+    renderPlaces(filtered);
+}
+
+function onDistrictSelectChange() {
+    const select = document.getElementById("districtSelect");
+    currentDistrict = select.value;
+    syncDistrictPills();
+    filterPlaces();
+}
+
+function selectDistrictPill(district) {
+    currentDistrict = district;
+    document.getElementById("districtSelect").value = district;
+    syncDistrictPills();
+    filterPlaces();
+}
+
+function syncDistrictPills() {
+    document.querySelectorAll("#districtPills .pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.district === currentDistrict);
+    });
+}
+
+function resetPlaceFilters() {
+    currentDistrict = "all";
+    document.getElementById("searchPlace").value = "";
+    document.getElementById("districtSelect").value = "all";
+    syncDistrictPills();
+    renderPlaces(placesData);
+}
+
+renderPlaces(placesData);
+</script>
 
 </body>
 </html>

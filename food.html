@@ -25,43 +25,292 @@
 </nav>
 
 <main class="container">
-    <h2 class="section-title">อาหารและของอร่อยประจวบคีรีขันธ์</h2>
+    <h2 class="section-title">ร้านอาหารและแหล่งของอร่อย จังหวัดประจวบคีรีขันธ์</h2>
 
     <div class="intro">
-        <p>จังหวัดประจวบคีรีขันธ์มีอาหารหลากหลาย โดยเฉพาะอาหารทะเลสด ๆ รวมถึงอาหารพื้นบ้านและของกินจากตลาดท้องถิ่นที่นักท่องเที่ยวสามารถเลือกชิมได้</p>
+        <p>รวมร้านอาหาร คาเฟ่ และตลาดของกินในจังหวัดประจวบคีรีขันธ์ ทั้งโซนชายหาด จุดชมวิว สวนร่มรื่น และวิถีชุมชน ค้นหาตามชื่อร้าน เมนู บรรยากาศ หรือเลือกอำเภอได้ทันที พร้อมปุ่มเปิด Google Maps</p>
     </div>
 
-    <div class="cards">
-        <article class="card">
-            <img src="images/pic2.jpg" alt="อาหารทะเล">
-            <div class="card-content">
-                <h3>อาหารทะเล</h3>
-                <p>อาหารทะเลสดใหม่ เช่น กุ้ง หอย ปู ปลา และหมึก สามารถนำมาปรุงเป็นอาหารได้หลากหลายเมนู</p>
+    <section class="filter-box" aria-label="ค้นหาและกรองร้านอาหาร">
+        <div class="filter-grid">
+            <div class="filter-group">
+                <label for="searchFood">ค้นหาร้านอาหาร / เมนูแนะนำ / บรรยากาศ</label>
+                <input type="text" id="searchFood" placeholder="เช่น ซีฟู้ด, แกงส้ม, กระบองเพชร, คาเฟ่, โต้รุ่ง, บ้านกรูด..." oninput="filterFood()">
             </div>
-        </article>
 
-        <article class="card">
-            <img src="images/market1.jpg" alt="อาหารตลาด">
-            <div class="card-content">
-                <h3>อาหารจากตลาดท้องถิ่น</h3>
-                <p>มีอาหารปรุงสำเร็จ ของกินเล่น และขนมต่าง ๆ ให้เลือกซื้อ เหมาะสำหรับเดินชิมและสัมผัสบรรยากาศท้องถิ่น</p>
+            <div class="filter-group">
+                <label for="foodDistrictSelect">เลือกอำเภอ</label>
+                <select id="foodDistrictSelect" onchange="filterFood()">
+                    <option value="all">-- ทุกอำเภอ --</option>
+                    <option value="อำเภอหัวหิน">อำเภอหัวหิน</option>
+                    <option value="อำเภอปราณบุรี">อำเภอปราณบุรี</option>
+                    <option value="อำเภอสามร้อยยอด">อำเภอสามร้อยยอด</option>
+                    <option value="อำเภอเมืองประจวบคีรีขันธ์">อำเภอเมืองประจวบคีรีขันธ์</option>
+                    <option value="อำเภอทับสะแก">อำเภอทับสะแก</option>
+                    <option value="อำเภอบางสะพาน">อำเภอทับสะแก / บางสะพาน</option>
+                    <option value="อำเภอบางสะพาน">อำเภอทับสะแก</option>
+                    <option value="อำเภอบางสะพาน">อำเภอทับสะแก</option>
+                </select>
             </div>
-        </article>
 
-        <article class="card">
-            <img src="images/pic1.jpg" alt="อาหารพื้นบ้าน">
-            <div class="card-content">
-                <h3>อาหารพื้นบ้าน</h3>
-                <p>ลิ้มลองอาหารท้องถิ่นที่มีรสชาติเป็นเอกลักษณ์ และเมนูที่สะท้อนวิถีชีวิตของคนในพื้นที่</p>
-            </div>
-        </article>
+            <button type="button" class="reset-btn" onclick="resetFoodFilters()">ล้างตัวกรอง</button>
+        </div>
+    </section>
+
+    <div class="result-summary">
+        <span id="foodCountText">กำลังแสดงร้านอาหารทั้งหมด</span>
+        <span id="foodFilterSummary">ตัวกรอง: ทั้งหมด</span>
     </div>
+
+    <div class="cards" id="foodContainer"></div>
 </main>
 
 <footer>
     <p>จัดทำโดยทักษพร051</p>
     <p>ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
 </footer>
+
+<script>
+const selDistrict = document.getElementById("foodDistrictSelect");
+selDistrict.innerHTML = `
+    <option value="all">-- ทุกอำเภอ --</option>
+    <option value="อำเภอหัวหิน">อำเภอหัวหิน</option>
+    <option value="อำเภอปราณบุรี">อำเภอปราณบุรี</option>
+    <option value="อำเภอสามร้อยยอด">อำเภอสามร้อยยอด</option>
+    <option value="อำเภอเมืองประจวบคีรีขันธ์">อำเภอเมืองประจวบคีรีขันธ์</option>
+    <option value="อำเภอทับสะแก">อำเภอทับสะแก</option>
+    <option value="อำเภอบางสะพาน">อำเภอบางสะพาน</option>
+`;
+
+const foodData = [
+    {
+        name: "Chaplu Cafe & Restaurant",
+        district: "อำเภอหัวหิน",
+        category: "คาเฟ่ริมทะเล & สวนสีเขียว",
+        image: "https://ak-d.tripcdn.com/images/1mi1i324x99sksqci4D59_Q90.jpg?proc=source/trip",
+        fallback: "images/aomanow.jpg",
+        description: "ร้านอาหารและคาเฟ่ริมทะเลหัวหินที่มีทางเดินสวนดอกไม้สีเขียวและมุมเปิดโล่งสู่วิวชายหาด ให้ฟีลเหมือนเดินผ่านสวนไปชมวิวทะเล",
+        menus: "อาหารทะเลสด, เมนูอาหารไทยฟิวชัน, เครื่องดื่มและเบเกอรี",
+        address: "ย่านชายทะเล ตำบลหัวหิน อำเภอหัวหิน",
+        hours: "เปิดทุกวัน เวลา 10.00–21.00 น.",
+        mapQuery: "Chaplu Cafe Restaurant หัวหิน ประจวบคีรีขันธ์"
+    },
+    {
+        name: "ตลาดโต้รุ่งหัวหิน",
+        district: "อำเภอหัวหิน",
+        category: "สตรีทฟู้ด & วิถีตลาดกลางคืน",
+        image: "https://www.aviyanahuahin.com/wp-content/uploads/2025/07/Hua-Hin-Night-Markets.webp",
+        fallback: "images/market1.jpg",
+        description: "ย่านของกินยามค่ำคืนใจกลางเมืองหัวหินที่มีแผงอาหารทะเลปิ้งย่าง อาหารไทย และของกินเล่นเรียงรายตลอดทางเดิน",
+        menus: "อาหารทะเลปิ้งย่าง, อาหารไทยตามสั่ง, โรตีและขนมหวาน",
+        address: "ซอยหัวหิน 72 ตำบลหัวหิน อำเภอหัวหิน",
+        hours: "เปิดทุกวันช่วงเย็นถึงกลางคืน (ประมาณ 17.00–23.00 น.)",
+        mapQuery: "ตลาดโต้รุ่งหัวหิน ประจวบคีรีขันธ์"
+    },
+    {
+        name: "ร้านอาหารชาวเล หัวหิน",
+        district: "อำเภอหัวหิน",
+        category: "อาหารทะเล & อาหารไทย",
+        image: "https://www.aviyanahuahin.com/wp-content/uploads/2025/07/Hua-Hin-Night-Markets.webp",
+        fallback: "images/pic2.jpg",
+        description: "ร้านอาหารทะเลบรรยากาศสบาย ๆ ริมทะเลหัวหิน เหมาะสำหรับครอบครัวและกลุ่มเพื่อนที่มองหามื้ออาหารทะเลสดใหม่",
+        menus: "ข้าวคลุกปู, แกงส้มไข่ปลา, ฮ่อยจ๊อปู, หมึกผัดกระเทียมน้ำดำ",
+        address: "ซอยหัวหิน 57 ตำบลหัวหิน อำเภอหัวหิน",
+        hours: "เปิดทุกวัน เวลา 10.00–22.00 น.",
+        mapQuery: "ร้านอาหารชาวเล หัวหิน ประจวบคีรีขันธ์"
+    },
+    {
+        name: "Palm Springs Cafe",
+        district: "อำเภอปราณบุรี",
+        category: "แลนด์สเคปสวนกระบองเพชร",
+        image: "https://ak-d.tripcdn.com/images/1i65h22349mkflerk1B1F.jpg?proc=source/trip",
+        fallback: "images/Kaow.jpg",
+        description: "คาเฟ่ที่โดดเด่นด้วยผนังฉลุลายสีขาว-ชมพูและสวนกระบองเพชรหลากหลายพันธุ์ ให้บรรยากาศเหมือนมาเที่ยวสวนจัดแต่งกลางแจ้ง",
+        menus: "เครื่องดื่มซิกเนเจอร์, เค้กและขนมหวาน, เมนูเครื่องดื่มเย็น",
+        address: "ตำบลวังก์พง อำเภอปราณบุรี",
+        hours: "เปิดทุกวัน เวลา 09.00–18.00 น.",
+        mapQuery: "Palm Springs Cafe ปราณบุรี ประจวบคีรีขันธ์"
+    },
+    {
+        name: "ครัวลัดดา สามร้อยยอด",
+        district: "อำเภอสามร้อยยอด",
+        category: "ฟีลริมน้ำ & วิวทิวเขาสามร้อยยอด",
+        image: "https://www.thainationalparks.com/img/poi/2014/01/22/8036/khao-sam-roi-yot-marsh-wetlands-w-900.jpg",
+        fallback: "images/KLM.jpg",
+        description: "ร้านอาหารที่ให้บรรยากาศรับลมธรรมชาติใกล้แหล่งท่องเที่ยวบึงน้ำและทิวเขาหินปูนสามร้อยยอด ได้ฟีลกึ่งจุดชมวิวธรรมชาติ",
+        menus: "อาหารทะเลสด, แกงส้ม, ปลาทอดน้ำปลา, อาหารไทยพื้นบ้าน",
+        address: "ตำบลสามร้อยยอด อำเภอสามร้อยยอด",
+        hours: "เปิดทุกวัน เวลา 09.00–20.00 น.",
+        mapQuery: "ครัวลัดดา สามร้อยยอด ประจวบคีรีขันธ์"
+    },
+    {
+        name: "ร้านอาหารทะเลแถวชายหาดสามร้อยยอด",
+        district: "อำเภอสามร้อยยอด",
+        category: "อาหารทะเลสดริมชายฝั่ง",
+        image: "https://www.thainationalparks.com/img/poi/2014/01/22/8036/khao-sam-roi-yot-marsh-wetlands-w-900.jpg",
+        fallback: "images/sapanpla.jpg",
+        description: "ร้านอาหารทะเลบรรยากาศริมชายฝั่งและใกล้แหล่งท่องเที่ยวสามร้อยยอด เน้นความสดของอาหารทะเลจากเรือประมงพื้นบ้าน",
+        menus: "ปูม้านึ่ง, กุ้งแช่น้ำปลา, ปลากะพงทอดน้ำปลา, ต้มยำทะเล",
+        address: "ตำบลสามร้อยยอด / ศาลาลัย อำเภอสามร้อยยอด",
+        hours: "เปิดทุกวัน เวลา 09.00–20.00 น.",
+        mapQuery: "ร้านอาหารทะเล สามร้อยยอด ประจวบคีรีขันธ์"
+    },
+    {
+        name: "บรูด้าเบย์ ซีฟู้ด (Bruda Bay)",
+        district: "อำเภอเมืองประจวบคีรีขันธ์",
+        category: "อาหารทะเล & บรรยากาศสวนร่มรื่น",
+        image: "https://img.wongnai.com/p/1920x0/2019/10/31/baaf3e43527248a7af4dfe8b48b1de2d.jpg",
+        fallback: "images/pic1.jpg",
+        description: "ร้านอาหารและพื้นที่พักผ่อนในอำเภอเมืองประจวบคีรีขันธ์ ที่มีบรรยากาศร่มรื่น ผสานอาหารทะเลสด อาหารพื้นบ้าน และเครื่องดื่ม",
+        menus: "อาหารทะเลสด, อาหารไทยพื้นบ้าน, เครื่องดื่มและขนมหวาน",
+        address: "ตำบลบ่อนอก อำเภอเมืองประจวบคีรีขันธ์",
+        hours: "เปิดทุกวัน เวลา 08.30–21.30 น.",
+        mapQuery: "บรูด้าเบย์ ซีฟู้ด เมืองประจวบคีรีขันธ์"
+    },
+    {
+        name: "ร้านอาหารและของกินริมอ่าวประจวบฯ",
+        district: "อำเภอเมืองประจวบคีรีขันธ์",
+        category: "ฟีลริมอ่าว & อาหารท้องถิ่น",
+        image: "https://img.wongnai.com/p/1920x0/2019/10/31/baaf3e43527248a7af4dfe8b48b1de2d.jpg",
+        fallback: "images/sapanpla.jpg",
+        description: "แหล่งรวมร้านอาหารพื้นบ้านและของกินเล่นย่านตัวเมืองประจวบคีรีขันธ์ ใกล้แนวอ่าวและจุดชมวิวชายฝั่ง",
+        menus: "อาหารทะเลปรุงสด, ขนมพื้นบ้าน, อาหารตามสั่งรสชาติท้องถิ่น",
+        address: "ตำบลประจวบคีรีขันธ์ อำเภอเมืองประจวบคีรีขันธ์",
+        hours: "เปิดทุกวัน เวลา 08.00–20.00 น.",
+        mapQuery: "อ่าวประจวบคีรีขันธ์ ร้านอาหาร"
+    },
+    {
+        name: "KA-NUM Home Cafe",
+        district: "อำเภอทับสะแก",
+        category: "คาเฟ่ริมหาดสไตล์มินิมอล",
+        image: "https://www.lemon8-app.com/seo/image?item_id=7236620917646967297&index=0&sign=c0fde0267a247b453f82d38db28aba9d",
+        fallback: "images/aomanow.jpg",
+        description: "คาเฟ่ริมหาดทุ่งประดู่ อำเภอทับสะแก ที่มีมุมที่นั่งหันออกสู่วิวทะเลและชายหาด ให้ฟีลบ้านพักตากอากาศริมทะเลที่เงียบสงบ",
+        menus: "เครื่องดื่มเย็นและกาแฟ, เบเกอรีโฮมเมด, มุมถ่ายรูปริมทะเล",
+        address: "หาดทุ่งประดู่ ตำบลนาหูกวาง อำเภอทับสะแก",
+        hours: "เปิดทุกวัน เวลา 09.00–18.00 น.",
+        mapQuery: "KA-NUM Home Cafe ทับสะแก ประจวบคีรีขันธ์"
+    },
+    {
+        name: "ร้านอาหารริมทะเลทับสะแก",
+        district: "อำเภอทับสะแก",
+        category: "อาหารทะเลพื้นบ้านริมทะเล",
+        image: "https://www.lemon8-app.com/seo/image?item_id=7236620917646967297&index=0&sign=c0fde0267a247b453f82d38db28aba9d",
+        fallback: "images/pic2.jpg",
+        description: "ร้านอาหารบรรยากาศเรียบง่ายริมทะเลทับสะแก เน้นวัตถุดิบทะเลสดใหม่และรสชาติแบบชาวใต้ตอนบน",
+        menus: "แกงส้มใต้, ปลาหมึกสดผัดกะปิ, อาหารทะเลสดจากเรือประมง",
+        address: "ตำบลทับสะแก อำเภอทับสะแก",
+        hours: "เปิดทุกวัน เวลา 09.00–20.00 น.",
+        mapQuery: "ร้านอาหารทะเล ทับสะแก ประจวบคีรีขันธ์"
+    },
+    {
+        name: "ร้านอาหารริมหาดบ้านกรูด บางสะพาน",
+        district: "อำเภอบางสะพาน",
+        category: "ฟีลริมหาด & อาหารทะเลพื้นบ้าน",
+        image: "https://thailande-et-asie.com/wp-content/uploads/2014/11/restaurant-au-bord-de-plage-ban-krut-thailande.jpg",
+        fallback: "images/aomanow.jpg",
+        description: "ร้านอาหารริมชายหาดบ้านกรูดที่มีที่นั่งใต้ร่มมุงจากติดแนวทรายและชายทะเล ให้ฟีลนั่งทานอาหารรับลมทะเลแบบผ่อนคลาย",
+        menus: "อาหารทะเลสด, แกงไตปลา-แกงส้ม, เมนูผัดผักพื้นบ้านและอาหารทะเล",
+        address: "หาดบ้านกรูด ตำบลธงชัย อำเภอบางสะพาน",
+        hours: "เปิดทุกวัน เวลา 09.00–20.00 น.",
+        mapQuery: "ร้านอาหาร หาดบ้านกรูด บางสะพาน ประจวบคีรีขันธ์"
+    },
+    {
+        name: "AU Coffee & Waterfront บางสะพาน",
+        district: "อำเภอบางสะพาน",
+        category: "ฟีลจุดชมวิวชายฝั่ง & หาดบ้านกรูด",
+        image: "https://www.treasurebeaches.com/wp-content/uploads/2025/07/hat-thang-sai-laag-1a-1024x576.jpg",
+        fallback: "images/pic2.jpg",
+        description: "บรรยากาศชายฝั่งทะเลเงียบสงบย่านบ้านกรูด–บางสะพานที่มีแนวต้นไม้และชายหาดยาว เหมาะสำหรับแวะพักชมวิวทะเลระหว่างเที่ยว",
+        menus: "กาแฟและเครื่องดื่ม, อาหารทะเลและอาหารจานเดียว, ของว่างยามบ่าย",
+        address: "ตำบลธงชัย / แม่รำพึง อำเภอบางสะพาน",
+        hours: "เปิดทุกวัน เวลา 08.30–18.30 น.",
+        mapQuery: "ร้านอาหาร คาเฟ่ บ้านกรูด บางสะพาน ประจวบคีรีขันธ์"
+    }
+];
+
+function renderFood(list) {
+    const container = document.getElementById("foodContainer");
+    const countText = document.getElementById("foodCountText");
+    const summaryText = document.getElementById("foodFilterSummary");
+    const districtVal = document.getElementById("foodDistrictSelect").value;
+    const keywordVal = document.getElementById("searchFood").value.trim();
+
+    countText.textContent = `พบร้านอาหาร / แหล่งของอร่อย ${list.length} แห่ง`;
+    summaryText.textContent = `อำเภอ: ${districtVal === "all" ? "ทั้งหมด" : districtVal}${keywordVal ? ` | คำค้นหา: "${keywordVal}"` : ""}`;
+
+    if (list.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <h3>ไม่พบร้านอาหารที่ตรงกับคำค้นหา</h3>
+                <p>ลองค้นหาคำอื่น เช่น ซีฟู้ด, แกงส้ม, กระบองเพชร, คาเฟ่ หรือกด “ล้างตัวกรอง”</p>
+                <button type="button" onclick="resetFoodFilters()">แสดงร้านอาหารทั้งหมด</button>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = list.map(item => {
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}`;
+        const imgSearchUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.mapQuery)}`;
+        return `
+            <article class="card">
+                <img src="${item.image}" alt="${item.name}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${item.fallback}';">
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="tag-district">${item.district}</span>
+                        <span class="tag">${item.category}</span>
+                    </div>
+                    <h3>${item.name}</h3>
+                    <p>${item.description}</p>
+                    <div class="menu-highlight">
+                        <strong>เมนูแนะนำ:</strong> ${item.menus}
+                    </div>
+                    <div class="info-box">
+                        <strong>ที่ตั้งและเวลาเปิด-ปิด</strong>
+                        <p>${item.address}<br>${item.hours}</p>
+                    </div>
+                    <div class="card-actions">
+                        <a class="map-btn" href="${mapUrl}" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
+                        <a class="btn" href="${imgSearchUrl}" target="_blank" rel="noopener noreferrer">📸 ค้นหารูปเพิ่ม</a>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+function filterFood() {
+    const keyword = document.getElementById("searchFood").value.trim().toLowerCase();
+    const district = document.getElementById("foodDistrictSelect").value;
+
+    const filtered = foodData.filter(item => {
+        const matchesDistrict = district === "all" || item.district === district;
+        const searchableText = [
+            item.name,
+            item.district,
+            item.category,
+            item.description,
+            item.menus,
+            item.address,
+            item.hours
+        ].join(" ").toLowerCase();
+
+        const matchesKeyword = !keyword || searchableText.includes(keyword);
+        return matchesDistrict && matchesKeyword;
+    });
+
+    renderFood(filtered);
+}
+
+function resetFoodFilters() {
+    document.getElementById("searchFood").value = "";
+    document.getElementById("foodDistrictSelect").value = "all";
+    renderFood(foodData);
+}
+
+renderFood(foodData);
+</script>
 
 </body>
 </html>
